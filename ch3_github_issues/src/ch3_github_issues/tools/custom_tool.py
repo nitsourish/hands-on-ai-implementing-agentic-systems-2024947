@@ -1,6 +1,7 @@
 from crewai.tools import BaseTool
 from typing import Type
 from pydantic import BaseModel, Field
+import os
 import requests
 from github import Github
 from github import Auth
@@ -13,14 +14,13 @@ class MyCustomTool(BaseTool):
     name: str = "MyCustomTool"
     description: str = (
         "This tool fetches issues from a GitHub repository. It takes a repository name in the format 'owner/repo' "
-        "and returns a list of issues. The tool uses the GitHub API to fetch the issues."
-        "Example: 'web2project/web2project' will return issues from the web2project repository."
+        "and returns a list of issues and Assignees. The tool uses the GitHub API to fetch the issues and Assignees."
+        "Example: 'web2project/web2project' will return issues and Assignees from the web2project repository."
     )
     args_schema: Type[BaseModel] = MyCustomToolInput
 
     def _run(self, argument: str) -> str:
-        # Implementation goes here
-        return "this is an example of a tool output, ignore it and move along."
+        return self.get_github_issues(argument)
 
     def get_github_issues(self, repo: str) -> str:
         """

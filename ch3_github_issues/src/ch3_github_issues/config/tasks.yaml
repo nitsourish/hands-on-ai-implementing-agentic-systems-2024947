@@ -1,9 +1,9 @@
 retrieval_task:
   description: >
-    Retrieve the list of open issues from the GitHub repository called web2project/web2project.
+    Retrieve the list of open issues and Assignees from the GitHub repository called nitsourish/web2project.
   expected_output: >
-    Create a markdown table with the following columns: html_url and title.
-    The headers should be URL and Title.
+    Create a markdown table with the following columns: html_url, title and Assignees.
+    The headers should be URL, Title and Assignees.
     The table should contain all open issues from the repository.
   tool: MyCustomTool
   agent: team_lead
@@ -14,15 +14,15 @@ categorization_task:
     the issue. The categories are: Security, Bug, Feature, Documentation, Authentication, User Interface, Database. 
     Issues can be in multiple categories.
   expected_output: >
-    Create a markdown table with the following columns: html_url, title, and categories.
-    The headers should be URL, Title, and Categories.
+    Create a markdown table with the following columns: html_url, title, Assignees and categories.
+    The headers should be URL, Title, Assignees and Categories.
     The table should contain all open issues from the repository.
   agent: team_lead
 
 update_task:
   description: >
     Use the list of categorized issues from the categorization task to update each of the issues on Github.
-  expected output: >
+  expected_output: >
     Output a running list of each issue as it gets updated
   tool: MyCustomTool
   agent: team_lead

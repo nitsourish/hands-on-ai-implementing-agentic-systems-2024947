@@ -28,7 +28,7 @@ class Ch3GithubIssues():
         return Agent(
             config=self.agents_config['team_lead'],
             tools=[github_tool],
-            verbose=True
+            verbose=True,
         )
 
     # To learn more about structured task outputs,

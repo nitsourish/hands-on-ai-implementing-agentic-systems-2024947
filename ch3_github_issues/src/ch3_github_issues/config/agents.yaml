@@ -1,4 +1,5 @@
 team_lead:
+  llm: openai/gpt-4o-mini
   role: >
     Software Development Team Lead
   goal: >
